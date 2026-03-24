@@ -1,14 +1,34 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<Shell
-    x:Class="BarberApp.AppShell"
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:BarberApp"
-    Title="BarberApp">
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:BarberApp.Views"
+       x:Class="BarberApp.AppShell"
+       NavBarIsVisible="False">
+    
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <!-- Долна навигационна лента (TabBar) -->
+    <TabBar>
+
+        <!-- Начална страница -->
+        <Tab Title="Начало">
+            <ShellContent ContentTemplate="{DataTemplate views:MainPage}" />
+        </Tab>
+
+        <!-- Услуги -->
+        <Tab Title="Услуги">
+            <ShellContent ContentTemplate="{DataTemplate views:ServicesPage}" />
+        </Tab>
+
+        <!-- Моите часове -->
+        <Tab Title="Моите часове">
+            <ShellContent ContentTemplate="{DataTemplate views:MyAppointmentsPage}" />
+        </Tab>
+
+        <!-- Профил -->
+        <Tab Title="Профил">
+            <ShellContent ContentTemplate="{DataTemplate views:ProfilePage}" />
+        </Tab>
+
+    </TabBar>
 
 </Shell>

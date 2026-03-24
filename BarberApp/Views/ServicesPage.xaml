@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BarberApp.Views.ServicesPage"
+             Title="Услуги"
+             BackgroundColor="White">
+
+    <VerticalStackLayout Spacing="15"
+                         Padding="20">
+
+        <Label Text="Нашите услуги"
+               FontSize="24"
+               FontAttributes="Bold"
+               TextColor="#512BD4"
+               HorizontalOptions="Center"
+               Margin="0,0,0,10" />
+
+        <!-- Подстригване -->
+        <Frame CornerRadius="15"
+               BorderColor="#E0E0E0"
+               Padding="15">
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <Label Text="✂️"
+                       FontSize="30"
+                       VerticalOptions="Center"
+                       Grid.Column="0" />
+
+                <VerticalStackLayout Grid.Column="1"
+                                     Margin="10,0">
+                    <Label Text="Подстригване"
+                           FontSize="16"
+                           FontAttributes="Bold" />
+                    <Label Text="Професионална мъжка и дамска прическа"
+                           FontSize="12"
+                           TextColor="Gray" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="2"
+                                     HorizontalOptions="End">
+                    <Label Text="20 лв"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#512BD4" />
+                    <Label Text="30 мин"
+                           FontSize="10"
+                           TextColor="Gray" />
+                </VerticalStackLayout>
+            </Grid>
+        </Frame>
+
+        <!-- Бръснене -->
+        <Frame CornerRadius="15"
+               BorderColor="#E0E0E0"
+               Padding="15">
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <Label Text="🧔"
+                       FontSize="30"
+                       VerticalOptions="Center"
+                       Grid.Column="0" />
+
+                <VerticalStackLayout Grid.Column="1"
+                                     Margin="10,0">
+                    <Label Text="Бръснене"
+                           FontSize="16"
+                           FontAttributes="Bold" />
+                    <Label Text="Прецизно бръснене с машинка или самобръсначка"
+                           FontSize="12"
+                           TextColor="Gray" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="2"
+                                     HorizontalOptions="End">
+                    <Label Text="15 лв"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#512BD4" />
+                    <Label Text="30 мин"
+                           FontSize="10"
+                           TextColor="Gray" />
+                </VerticalStackLayout>
+            </Grid>
+        </Frame>
+
+        <!-- Подстригване + Бръснене -->
+        <Frame CornerRadius="15"
+               BorderColor="#E0E0E0"
+               Padding="15">
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <Label Text="✂️🧔"
+                       FontSize="30"
+                       VerticalOptions="Center"
+                       Grid.Column="0" />
+
+                <VerticalStackLayout Grid.Column="1"
+                                     Margin="10,0">
+                    <Label Text="Подстригване + Бръснене"
+                           FontSize="16"
+                           FontAttributes="Bold" />
+                    <Label Text="Комбо пакет - и двете услуги"
+                           FontSize="12"
+                           TextColor="Gray" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="2"
+                                     HorizontalOptions="End">
+                    <Label Text="30 лв"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#512BD4" />
+                    <Label Text="60 мин"
+                           FontSize="10"
+                           TextColor="Gray" />
+                </VerticalStackLayout>
+            </Grid>
+        </Frame>
+
+        <!-- Боядисване -->
+        <Frame CornerRadius="15"
+               BorderColor="#E0E0E0"
+               Padding="15">
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <Label Text="🎨"
+                       FontSize="30"
+                       VerticalOptions="Center"
+                       Grid.Column="0" />
+
+                <VerticalStackLayout Grid.Column="1"
+                                     Margin="10,0">
+                    <Label Text="Боядисване"
+                           FontSize="16"
+                           FontAttributes="Bold" />
+                    <Label Text="Професионално боядисване с висококачествени продукти"
+                           FontSize="12"
+                           TextColor="Gray" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="2"
+                                     HorizontalOptions="End">
+                    <Label Text="40 лв"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#512BD4" />
+                    <Label Text="60 мин"
+                           FontSize="10"
+                           TextColor="Gray" />
+                </VerticalStackLayout>
+            </Grid>
+        </Frame>
+
+        <!-- Пълно боядисване -->
+        <Frame CornerRadius="15"
+               BorderColor="#E0E0E0"
+               Padding="15">
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <Label Text="✨"
+                       FontSize="30"
+                       VerticalOptions="Center"
+                       Grid.Column="0" />
+
+                <VerticalStackLayout Grid.Column="1"
+                                     Margin="10,0">
+                    <Label Text="Пълно боядисване"
+                           FontSize="16"
+                           FontAttributes="Bold" />
+                    <Label Text="Пълна промяна на цвета с професионални техники"
+                           FontSize="12"
+                           TextColor="Gray" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="2"
+                                     HorizontalOptions="End">
+                    <Label Text="60 лв"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="#512BD4" />
+                    <Label Text="90 мин"
+                           FontSize="10"
+                           TextColor="Gray" />
+                </VerticalStackLayout>
+            </Grid>
+        </Frame>
+
+    </VerticalStackLayout>
+</ContentPage>

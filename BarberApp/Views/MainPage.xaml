@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="BarberApp.Views.MainPage"
+             Title="BarberApp">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <!-- Горна лента с бутони -->
+        <Grid Grid.Row="0"
+              BackgroundColor="#512BD4"
+              Padding="15,10"
+              ColumnDefinitions="*, Auto, Auto">
+
+            <Label Text="👨‍🦰 BarberApp" 
+                   FontSize="18"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   VerticalOptions="Center"
+                   Grid.Column="0" />
+
+            <Button Text="Вход"
+                    BackgroundColor="Transparent"
+                    TextColor="White"
+                    BorderColor="White"
+                    BorderWidth="1"
+                    CornerRadius="10"
+                    WidthRequest="70"
+                    HeightRequest="35"
+                    Grid.Column="1"
+                    Margin="0,0,5,0"
+                    Clicked="OnLoginClicked" />
+
+            <Button Text="Регистрация"
+                    BackgroundColor="#4CAF50"
+                    TextColor="White"
+                    CornerRadius="10"
+                    WidthRequest="90"
+                    HeightRequest="35"
+                    Grid.Column="2"
+                    Clicked="OnRegisterClicked" />
+        </Grid>
+
+        <!-- Останалото съдържание (ScrollView) -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="20"
+                                 Padding="20"
+                                 BackgroundColor="White">
+
+                <!-- Заглавна секция -->
+                <Frame CornerRadius="20"
+                       BackgroundColor="#512BD4"
+                       Padding="20">
+                    <VerticalStackLayout Spacing="10"
+                                         HorizontalOptions="Center">
+                        <Label Text="Добре дошли в BarberApp"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               HorizontalOptions="Center" />
+
+                        <Label Text="Професионален фризьорски салон"
+                               FontSize="16"
+                               TextColor="#E0E0E0"
+                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Описание на салона -->
+                <Frame CornerRadius="15"
+                       BorderColor="#E0E0E0"
+                       Padding="15">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="За нас"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#2C3E50" />
+
+                        <Label Text="Ние сме екип от професионални фризьори с над 10 години опит. 
+Предлагаме висококачествени услуги за подстригване, бръснене и боядисване на коса. 
+Използваме само най-качествените продукти, за да се погрижим за вашия стил и визия."
+                               FontSize="14"
+                               TextColor="Gray"
+                               LineBreakMode="WordWrap" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Нашите услуги -->
+                <Frame CornerRadius="15"
+                       BorderColor="#E0E0E0"
+                       Padding="15">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Нашите услуги"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#2C3E50" />
+
+                        <Grid ColumnDefinitions="*, *"
+                              RowDefinitions="Auto, Auto, Auto"
+                              ColumnSpacing="10"
+                              RowSpacing="10">
+
+                            <!-- Услуга 1 -->
+                            <Frame BackgroundColor="#F8F9FA"
+                                   CornerRadius="10"
+                                   Padding="10"
+                                   Grid.Row="0"
+                                   Grid.Column="0">
+                                <VerticalStackLayout Spacing="5"
+                                                     HorizontalOptions="Center">
+                                    <Label Text="✂️"
+                                           FontSize="24"
+                                           HorizontalOptions="Center" />
+                                    <Label Text="Подстригване"
+                                           FontSize="14"
+                                           FontAttributes="Bold"
+                                           HorizontalOptions="Center" />
+                                    <Label Text="30 мин | 20 лв"
+                                           FontSize="12"
+                                           TextColor="Gray"
+                                           HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </Frame>
+
+                            <!-- Услуга 2 -->
+                            <Frame BackgroundColor="#F8F9FA"
+                                   CornerRadius="10"
+                                   Padding="10"
+                                   Grid.Row="0"
+                                   Grid.Column="1">
+                                <VerticalStackLayout Spacing="5"
+                                                     HorizontalOptions="Center">
+                                    <Label Text="🧔"
+                                           FontSize="24"
+                                           HorizontalOptions="Center" />
+                                    <Label Text="Бръснене"
+                                           FontSize="14"
+                                           FontAttributes="Bold"
+                                           HorizontalOptions="Center" />
+                                    <Label Text="30 мин | 15 лв"
+                                           FontSize="12"
+                                           TextColor="Gray"
+                                           HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </Frame>
+
+                            <!-- Услуга 3 -->
+                            <Frame BackgroundColor="#F8F9FA"
+                                   CornerRadius="10"
+                                   Padding="10"
+                                   Grid.Row="1"
+                                   Grid.Column="0">
+                                <VerticalStackLayout Spacing="5"
+                                                     HorizontalOptions="Center">
+                                    <Label Text="✂️🧔"
+                                           FontSize="24"
+                                           HorizontalOptions="Center" />
+                                    <Label Text="Подстригване + Бръснене"
+                                           FontSize="14"
+                                           FontAttributes="Bold"
+                                           HorizontalOptions="Center" />
+                                    <Label Text="60 мин | 30 лв"
+                                           FontSize="12"
+                                           TextColor="Gray"
+                                           HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </Frame>
+
+                            <!-- Услуга 4 -->
+                            <Frame BackgroundColor="#F8F9FA"
+                                   CornerRadius="10"
+                                   Padding="10"
+                                   Grid.Row="1"
+                                   Grid.Column="1">
+                                <VerticalStackLayout Spacing="5"
+                                                     HorizontalOptions="Center">
+                                    <Label Text="🎨"
+                                           FontSize="24"
+                                           HorizontalOptions="Center" />
+                                    <Label Text="Боядисване"
+                                           FontSize="14"
+                                           FontAttributes="Bold"
+                                           HorizontalOptions="Center" />
+                                    <Label Text="60 мин | 40 лв"
+                                           FontSize="12"
+                                           TextColor="Gray"
+                                           HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </Frame>
+
+                            <!-- Услуга 5 -->
+                            <Frame BackgroundColor="#F8F9FA"
+                                   CornerRadius="10"
+                                   Padding="10"
+                                   Grid.Row="2"
+                                   Grid.Column="0"
+                                   Grid.ColumnSpan="2">
+                                <VerticalStackLayout Spacing="5"
+                                                     HorizontalOptions="Center">
+                                    <Label Text="✨"
+                                           FontSize="24"
+                                           HorizontalOptions="Center" />
+                                    <Label Text="Пълно боядисване"
+                                           FontSize="14"
+                                           FontAttributes="Bold"
+                                           HorizontalOptions="Center" />
+                                    <Label Text="90 мин | 60 лв"
+                                           FontSize="12"
+                                           TextColor="Gray"
+                                           HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </Frame>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Нашите фризьори -->
+                <Frame CornerRadius="15"
+                       BorderColor="#E0E0E0"
+                       Padding="15">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Нашите фризьори"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#2C3E50" />
+
+                        <HorizontalStackLayout Spacing="10">
+                            <Frame CornerRadius="10"
+                                   BackgroundColor="#F8F9FA"
+                                   Padding="10"
+                                   WidthRequest="100">
+                                <VerticalStackLayout Spacing="5"
+                                                     HorizontalOptions="Center">
+                                    <Label Text="👨‍🦰"
+                                           FontSize="30"
+                                           HorizontalOptions="Center" />
+                                    <Label Text="Иван"
+                                           FontSize="12"
+                                           FontAttributes="Bold"
+                                           HorizontalOptions="Center" />
+                                    <Label Text="10 год. опит"
+                                           FontSize="10"
+                                           TextColor="Gray"
+                                           HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </Frame>
+
+                            <Frame CornerRadius="10"
+                                   BackgroundColor="#F8F9FA"
+                                   Padding="10"
+                                   WidthRequest="100">
+                                <VerticalStackLayout Spacing="5"
+                                                     HorizontalOptions="Center">
+                                    <Label Text="👩‍🦰"
+                                           FontSize="30"
+                                           HorizontalOptions="Center" />
+                                    <Label Text="Мария"
+                                           FontSize="12"
+                                           FontAttributes="Bold"
+                                           HorizontalOptions="Center" />
+                                    <Label Text="8 год. опит"
+                                           FontSize="10"
+                                           TextColor="Gray"
+                                           HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </Frame>
+
+                            <Frame CornerRadius="10"
+                                   BackgroundColor="#F8F9FA"
+                                   Padding="10"
+                                   WidthRequest="100">
+                                <VerticalStackLayout Spacing="5"
+                                                     HorizontalOptions="Center">
+                                    <Label Text="👨‍🦱"
+                                           FontSize="30"
+                                           HorizontalOptions="Center" />
+                                    <Label Text="Георги"
+                                           FontSize="12"
+                                           FontAttributes="Bold"
+                                           HorizontalOptions="Center" />
+                                    <Label Text="5 год. опит"
+                                           FontSize="10"
+                                           TextColor="Gray"
+                                           HorizontalOptions="Center" />
+                                </VerticalStackLayout>
+                            </Frame>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Бутон за запазване на час -->
+                <Button Text="📅 Запази час сега"
+                        BackgroundColor="#512BD4"
+                        TextColor="White"
+                        CornerRadius="15"
+                        HeightRequest="50"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        Margin="0,10,0,20"
+                        Clicked="OnBookAppointmentClicked" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

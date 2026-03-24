@@ -11,15 +11,15 @@ namespace BarberApp.Services
 {
     public class FirebaseService
     {
-        private readonly HttpClient _httpClient;
-        private string _idToken = string.Empty; // Firebase Auth токен — получава се след логин
+        private readonly HttpClient _httpClient;  // Една инстанция, инжектирана
+        private string _idToken = string.Empty;
 
-        public FirebaseService()
+        // HttpClient идва от Dependency Injection (MauiProgram)
+        public FirebaseService(HttpClient httpClient)
         {
-            _httpClient = new HttpClient();
+            _httpClient = httpClient;
         }
 
-        // Задава токена след успешен логин — нужен за защитени операции
         public void SetAuthToken(string token) => _idToken = token;
 
         // Взима един документ по колекция и ID
@@ -64,7 +64,7 @@ namespace BarberApp.Services
             return await response.Content.ReadAsStringAsync();
         }
 
-        // Записва документ с конкретно ID (ако съществува — презаписва)
+        // Записва документ с конкретно ID
         public async Task<bool> SetDocumentAsync(string collection, string documentId, object data)
         {
             var url = $"{Constants.FirestoreBaseUrl}/{collection}/{documentId}";
@@ -85,7 +85,7 @@ namespace BarberApp.Services
             return response.IsSuccessStatusCode;
         }
 
-        // Помощен метод — създава HTTP заявка с Auth токен ако има такъв
+        // Помощен метод — създава HTTP заявка с Auth токен
         private HttpRequestMessage CreateRequest(HttpMethod method, string url)
         {
             var request = new HttpRequestMessage(method, url);
